@@ -40,10 +40,12 @@
   .skip:focus { top: 12px; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 40px); }
   h2 { font-size: clamp(26px, 3vw, 34px); line-height: 1.1; margin: 0 0 28px; font-weight: 700; letter-spacing: -.01em; }
+  /* lantern headings: dim until they scroll into view, then light up warm with a short flicker */
+  .js .glow { color: var(--muted); transition: color 1.2s ease, text-shadow 1.6s ease; }
+  .js .glow.lit { color: #fbf1e3; text-shadow: 0 0 18px rgba(244,183,126,.5), 0 0 3px rgba(244,183,126,.35); animation: flicker 1.6s ease-out; }
+  @keyframes flicker { 0% { opacity: .55; } 18% { opacity: 1; } 30% { opacity: .7; } 48% { opacity: 1; } 62% { opacity: .85; } 100% { opacity: 1; } }
   section { padding: clamp(56px, 8vw, 96px) 0; }
-  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
-  .js .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -83,21 +85,26 @@
 </style>
 <header class="hero">
   <svg viewBox="0 0 320 150" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">
-    <g fill="#dfe8e4">
+    <g class="layer" data-depth=".6" fill="#dfe8e4">
       <rect class="star" x="18" y="14" width="1" height="1"/><rect class="star" x="52" y="30" width="1" height="1"/><rect class="star" x="80" y="10" width="1" height="1"/>
       <rect class="star" x="110" y="24" width="1" height="1"/><rect class="star" x="140" y="8" width="1" height="1"/><rect class="star" x="158" y="36" width="1" height="1"/>
       <rect class="star" x="186" y="16" width="1" height="1"/><rect class="star" x="244" y="12" width="1" height="1"/><rect class="star" x="266" y="44" width="1" height="1"/>
       <rect class="star" x="290" y="22" width="1" height="1"/><rect class="star" x="306" y="40" width="1" height="1"/><rect class="star" x="128" y="48" width="1" height="1"/>
       <rect class="star" x="34" y="56" width="1" height="1"/><rect class="star" x="200" y="52" width="1" height="1"/><rect class="star" x="96" y="62" width="1" height="1"/>
     </g>
-    <circle cx="252" cy="36" r="11" fill="var(--moon)" shape-rendering="geometricPrecision"/>
+    <g class="layer" data-depth=".5"><circle cx="252" cy="36" r="11" fill="var(--moon)" shape-rendering="geometricPrecision"/></g>
+    <g class="layer" data-depth=".3">
     <path d="M0 112 L0 104 L22 100 L46 103 L70 97 L96 102 L118 105 L118 112 Z" fill="#16262c"/>
     <path d="M250 112 L266 103 L288 98 L306 101 L320 97 L320 112 Z" fill="#14232a"/>
+    </g>
+    <g class="layer" data-depth=".12">
     <rect x="0" y="112" width="320" height="38" fill="var(--sea)"/>
     <rect x="0" y="132" width="320" height="18" fill="var(--sea2)"/>
+    <g class="moonlight">
     <rect x="242" y="115" width="20" height="1" fill="var(--moon)" opacity=".5"/>
     <rect x="246" y="119" width="12" height="1" fill="var(--moon)" opacity=".35"/>
     <rect x="249" y="123" width="6" height="1" fill="var(--moon)" opacity=".25"/>
+    </g>
     <g fill="var(--glint)">
       <rect class="glint" x="30" y="120" width="7" height="1"/><rect class="glint" x="88" y="126" width="9" height="1"/>
       <rect class="glint" x="140" y="118" width="6" height="1"/><rect class="glint" x="262" y="124" width="8" height="1"/>
@@ -112,6 +119,7 @@
       </g>
       <rect x="208" y="107" width="3" height="2" fill="var(--lamp)"/>
       <path d="M206 108 L188 98 M188 98 L187 116" stroke="#05090b" stroke-width=".6" fill="none" shape-rendering="geometricPrecision"/>
+    </g>
     </g>
   </svg>
 
@@ -150,12 +158,12 @@
 </style>
 <section id="work">
   <div class="wrap">
-    <h2 class="reveal">Projects</h2>
+    <h2 class="glow">Projects</h2>
 
     <div class="list">
-      <article class="row proj reveal">
+      <article class="row proj">
         <div>
-          <h3>Notts-Out Fighter</h3>
+          <h3 class="glow">Notts-Out Fighter</h3>
           <p class="meta mono">team project · COMP1023 · Java</p>
         </div>
         <div>
@@ -170,9 +178,9 @@
         </div>
       </article>
 
-      <article class="row proj reveal">
+      <article class="row proj">
         <div>
-          <h3>Internship Result Management System</h3>
+          <h3 class="glow">Internship Result Management System</h3>
           <p class="meta mono">team project · COMP1044 · PHP, MySQL</p>
         </div>
         <div>
@@ -187,9 +195,9 @@
         </div>
       </article>
 
-      <article class="row proj reveal">
+      <article class="row proj">
         <div>
-          <h3>A4 Document Corner Detection with A* Search</h3>
+          <h3 class="glow">A4 Document Corner Detection with A* Search</h3>
           <p class="meta mono">team project · Fundamentals of AI · Python</p>
         </div>
         <div>
@@ -205,9 +213,9 @@
         </div>
       </article>
 
-      <article class="row proj reveal">
+      <article class="row proj">
         <div>
-          <h3>Toxic Text Analyser</h3>
+          <h3 class="glow">Toxic Text Analyser</h3>
           <p class="meta mono">solo · my first project · COMP1028 · C</p>
         </div>
         <div>
@@ -238,12 +246,12 @@
 </style>
 <section id="about" class="alt">
   <div class="wrap about">
-    <div class="reveal">
-      <h2>About</h2>
+    <div>
+      <h2 class="glow">About</h2>
       <p>I'm a Computer Science with Artificial Intelligence student at the University of Nottingham. I spent my first year at the Malaysia campus and I'm now at the Ningbo campus in China.</p>
       <p>I enjoy making games and building for the web.</p>
     </div>
-    <div class="reveal" id="skills">
+    <div id="skills">
       <h3 class="small">Skills</h3>
       <dl class="facts">
         <dt>Languages</dt><dd>Java, JavaScript, Python, C, SQL, HTML, CSS</dd>
@@ -272,8 +280,8 @@
   @media (max-width: 520px) { .contact li span { display: block; width: auto; } .contact ul { gap: 14px; font-size: 16px; } }
 </style>
 <footer id="contact">
-  <div class="wrap contact reveal">
-    <h2>Contact</h2>
+  <div class="wrap contact">
+    <h2 class="glow">Contact</h2>
     <p>I'm looking for an internship. Email is the quickest way to reach me.</p>
     <ul>
       <li><span>Email</span><a href="mailto:qrfadly@gmail.com">qrfadly@gmail.com</a></li>
@@ -287,14 +295,37 @@
 
 <script>
 {
-  const els = document.querySelectorAll('.reveal');
+  const parts = document.querySelectorAll('.glow');
+  const light = (el) => el.classList.add('lit');
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    els.forEach((el) => io.observe(el));
+      entries.forEach((e) => { if (e.isIntersecting) { light(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    parts.forEach((el) => io.observe(el));
   } else {
-    els.forEach((el) => el.classList.add('in'));
+    parts.forEach(light);
+  }
+}
+</script>
+<script>
+{
+  // depth: stars, moon, hills and sea scroll at different speeds (farthest = slowest)
+  const hero = document.querySelector('.hero'), svg = hero.querySelector('svg');
+  const layers = [...svg.querySelectorAll('.layer')], moonlight = svg.querySelector('.moonlight');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const top = svg.getBoundingClientRect().top + scrollY, h = svg.clientHeight;
+      const y = Math.min(Math.max(scrollY - Math.max(0, top + h - innerHeight), 0), top + h);
+      const scale = Math.max(svg.clientWidth / 320, h / 150);
+      const k = Math.min(1, h / 520) ** 2; // gentler on the short phone band
+      layers.forEach((l) => l.style.transform = 'translateY(' + (y * l.dataset.depth * k / scale).toFixed(2) + 'px)');
+      moonlight.style.opacity = Math.max(0, 1 - y / (h * 0.9)).toFixed(2);
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
   }
 }
 </script>
